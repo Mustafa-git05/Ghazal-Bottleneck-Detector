@@ -126,17 +126,11 @@ The classifier needs at least 10 processes to train, and the forecaster needs at
 | `forecast_bottlenecks_next_7_days` | Predicts stagnation for the next week |
 | `plot_forecast` | Charts the forecast |
 
-## Files
 
-| File | Contents |
-|---|---|
-| `ghazal_bottleneck_detector.py` | The model and the demo |
-| `requirements.txt` | Python packages it needs |
-| `docs/images/bottleneck.svg` | The animation above |
+## Team SAQR — built for the Bureaucracy Buster challenge at the InnovateX TDRA Hackathon, American University of Sharjah.
 
-## Team SAQR
+- Mustafa Al-Abdullah: b00098830@aus.edu
+- Chihab Ben Khadra: b00099008@aus.edu
+- Ahmed Salah: b00098251@aus.edu
+- Younis Elayan: b00099505@aus.edu
 
-- Chihab Ben Khadra
-- Mustafa Al-Abdullah
-- Younis Elayan
-- Ahmed Salah

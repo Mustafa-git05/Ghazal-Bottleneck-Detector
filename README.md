@@ -84,7 +84,7 @@ print(step, details)
 | `max_steps` | The final step of the process |
 | `time_threshold` | How long a process can take before it counts as overtime |
 
-## How it works
+## How it works 
 
 ```mermaid
 flowchart LR

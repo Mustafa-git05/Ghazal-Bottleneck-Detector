@@ -1,4 +1,4 @@
-<h1 align="center">Ghazal</h1>
+<h1 align="center">Ghazal</h1> 
 
 <p align="center">
   <b>A machine learning model that finds where a process gets stuck.</b><br>

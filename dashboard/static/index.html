@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ghazal dashboard</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/static/mark.svg" alt="" width="28" height="28"><b>Ghazal</b></div>
+  <p class="scope" id="scope"></p>
+  <div class="actions">
+    <button type="button" class="btn quiet" id="to-sample">New sample data</button>
+    <button type="button" class="btn main" id="open-add">Add data</button>
+  </div>
+</header>
+
+<main id="main" aria-busy="true">
+  <section class="lead">
+    <h1 id="finding">Loading the latest log</h1>
+    <p id="context" class="muted"></p>
+  </section>
+  <p class="notice bad" id="fatal" role="alert" hidden></p>
+
+  <div class="grid" id="content" hidden>
+    <section class="card steps" aria-labelledby="h-steps">
+      <div class="head"><h2 id="h-steps">Where work is stuck</h2><div class="legend" id="steps-legend"></div></div>
+      <dl class="figures" id="figures"></dl>
+      <div class="scroller"><div id="stepline"></div></div>
+    </section>
+
+    <section class="card outlook" aria-labelledby="h-forecast">
+      <div class="head"><h2 id="h-forecast">Next 7 days</h2><button type="button" class="link" id="fc-toggle" aria-expanded="false">Show table</button></div>
+      <p id="fc-lead" class="muted"></p>
+      <div id="fc-chart"></div>
+      <div id="fc-table" class="table-wrap" hidden></div>
+      <p id="fc-check" class="note"></p>
+      <button type="button" class="link" id="fc-clear" hidden>Clear saved history</button>
+    </section>
+
+    <section class="card list" aria-labelledby="h-list">
+      <div class="head"><h2 id="h-list">Processes</h2><button type="button" class="chip" id="step-chip" hidden></button></div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Filter by status" id="seg"></div>
+        <input type="search" id="search" placeholder="Find a process" aria-label="Find a process by ID" autocomplete="off">
+      </div>
+      <div class="table-wrap"><table id="table">
+        <thead><tr><th>Process</th><th>Status</th><th class="n">Stuck at</th><th class="n" id="th-time">Time stuck</th><th class="n opt">Total time</th></tr></thead>
+        <tbody></tbody></table></div>
+      <div class="pager"><span id="page-info" class="muted" aria-live="polite"></span>
+        <span><button type="button" class="btn quiet" id="prev">Previous</button> <button type="button" class="btn quiet" id="next">Next</button></span></div>
+    </section>
+
+    <section class="card trace" id="trace" aria-labelledby="h-trace" tabindex="-1">
+      <div class="head"><h2 id="h-trace">Process</h2><button type="button" class="link" id="tr-toggle" aria-expanded="false">Show table</button></div>
+      <p id="tr-lead"></p>
+      <div id="tr-chart"></div>
+      <div id="tr-table" class="table-wrap" hidden></div>
+      <dl class="facts" id="tr-facts"></dl>
+    </section>
+  </div>
+</main>
+
+<dialog id="add" aria-labelledby="h-add">
+  <form id="add-form" novalidate>
+    <h2 id="h-add">Add data</h2>
+    <fieldset class="kinds"><legend class="sr">What would you like to do?</legend>
+      <label><input type="radio" name="kind" value="logs" checked><span><b>Check a process log</b><small>Finds stuck processes. Columns: process_id, time, step</small></span></label>
+      <label><input type="radio" name="kind" value="train"><span><b>Teach the model</b><small>Uses your past outcomes. Same columns, plus label: success, delayed or failed</small></span></label>
+      <label><input type="radio" name="kind" value="history"><span><b>Add daily history</b><small>For the forecast. Columns: date, stagnation_rate from 0 to 1</small></span></label>
+    </fieldset>
+    <label class="field">File (.csv or .xlsx)<input type="file" name="file" accept=".csv,.xlsx" required></label>
+    <div class="fields" id="log-fields">
+      <label class="field" id="day-field">Date of this log<input type="date" name="day" required></label>
+      <label class="field">Last step<input type="number" name="max_steps" min="5" max="30" step="1" value="10" required></label>
+      <label class="field">Time limit<input type="number" name="time_threshold" min="1" step="any" value="100" required></label>
+      <label class="field">Time unit<select name="time_unit"><option>minutes</option><option>hours</option><option selected>days</option></select></label>
+    </div>
+    <p class="note" id="add-note"></p>
+    <p class="notice bad" id="add-error" role="alert" hidden></p>
+    <div class="dialog-actions"><a href="/api/example.csv" download>Download an example file</a>
+      <span><button type="button" class="btn quiet" id="add-cancel">Cancel</button> <button type="submit" class="btn main" id="add-submit">Check log</button></span></div>
+  </form>
+</dialog>
+<div id="tip" role="status" hidden></div>
+<noscript><p class="notice bad">This dashboard needs JavaScript.</p></noscript>
+<script src="/static/app.js"></script>
+</body>
+</html>

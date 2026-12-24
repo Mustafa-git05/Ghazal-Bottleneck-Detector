@@ -19,3 +19,6 @@ system_health_history.csv
 .DS_Store
 .vscode/
 .idea/
+
+# Dashboard history
+dashboard/data/

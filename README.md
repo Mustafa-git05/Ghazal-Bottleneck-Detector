@@ -6,7 +6,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/bottleneck.svg" alt="Animation of work moving through a series of steps and getting stuck at step 6, which is flagged as the bottleneck" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/bottleneck-dark.svg">
+    <img src="docs/images/bottleneck-light.svg" alt="Animation of work moving through a series of steps and getting stuck at step 6, which is flagged as the bottleneck" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -44,6 +47,100 @@ This runs a full demo on made-up data, so you don't need your own to try it:
 Close each chart window to let the demo continue. The demo's daily history is random, so its forecast shows how the feature works rather than a real prediction.
 
 The demo also saves `sample_bottleneck_data.xlsx` and `system_health_history.csv`. Each run adds to the history file, so delete it if you want to start fresh.
+
+## Dashboard
+
+See where work is stuck, which processes to look at first, and what the week ahead may look like. The dashboard runs on your own computer and follows your light or dark mode.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.jpg">
+    <img src="docs/images/dashboard-light.jpg" alt="The Ghazal dashboard: a headline with the number of stuck processes, a chart of stuck work at each step, a 7-day forecast, a list of processes and the path of one process over time" width="100%">
+  </picture>
+</p>
+
+### Start it
+
+Run these from the project folder.
+
+**macOS and Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r dashboard/requirements.txt
+python dashboard/server.py
+```
+
+**Windows**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r dashboard/requirements.txt
+python dashboard/server.py
+```
+
+Then open **http://127.0.0.1:8000** in your browser. The first start can take a minute. Press `Ctrl+C` in the terminal to stop it.
+
+Next time, you only need to activate `.venv` and run the last command.
+
+### Read it
+
+It opens with made-up sample data, so you can look around first.
+
+| Part | What it tells you | What you can do |
+|---|---|---|
+| **Headline** | How many processes are stuck, and at which step | |
+| **Where work is stuck** | Delayed and failed processes at each step | Click a step to list only its processes |
+| **Next 7 days** | The expected share of stuck processes, against a 15% limit | Hover for each day, or choose **Show table** |
+| **Processes** | The longest-stuck processes first | Filter by status, or search by ID |
+| **Process** | One process over time, with the stuck period shaded | Click any row in the list to see it here |
+
+### Check your own process log
+
+1. Save your log as a `.csv` or `.xlsx` file with one row for each time a process was checked:
+
+   ```csv
+   process_id,time,step
+   PERMIT-1,0,0
+   PERMIT-1,6,1
+   PERMIT-1,15,2
+   ```
+
+2. Choose **Add data**, then **Check a process log**, and pick your file.
+3. Fill in the settings:
+   - **Date of this log:** the day it describes.
+   - **Last step:** the number of the final step, from 5 to 30.
+   - **Time limit:** how long a process may take before it counts as overtime.
+   - **Time unit:** what the `time` column is measured in.
+4. Choose **Check log**.
+
+Not sure about the format? Choose **Download an example file** in the same window.
+
+### Get better results
+
+- **Teach the model.** It starts out trained on made-up processes. To train it on yours, choose **Add data**, then **Teach the model**, and pick a file of finished processes with an extra `label` column: `success`, `delayed` or `failed`. You need at least 10 processes and two different labels.
+- **Turn on the forecast.** It needs 14 days of history. Every log you check saves one day. To add past days at once, choose **Add daily history** and pick a file with the columns `date` and `stagnation_rate`, where 12% is `0.12`.
+
+### Good to know
+
+- **What is saved:** only the daily history, in `dashboard/data/history.csv`. To delete it, choose **Clear saved history** under the forecast. Uploaded logs and training are forgotten when the server stops.
+- **New sample data** replaces what is on screen and resets the model. Your saved history stays.
+- **What counts as stuck:** any process the model calls `delayed` or `failed`. The demo script's system report uses its own rules, so its rates can differ.
+- **Limits:** 20 MB and 5,000 processes per file.
+- **Keep it on your own computer.** It has no login.
+
+### If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `address already in use` | Another program is using port 8000. Start with `PORT=8001 python dashboard/server.py`, or on Windows `$env:PORT=8001; python dashboard/server.py`, then open that port instead. |
+| `No module named ...` | Activate `.venv` and run the `pip install` line again. |
+| "This file reaches step 14, but the last step is set to 10" | Set **Last step** to your real final step. |
+| "The Ghazal server is not responding" | Start the server again and reload the page. |
+
+To run its tests: `pip install pytest httpx`, then `python -m pytest dashboard`.
 
 ## Using your own data
 
@@ -94,6 +191,7 @@ flowchart LR
     B --> E["System<br/>health"]
     E --> F["Daily<br/>history"]
     F --> G["7-day<br/>forecast"]
+    classDef default stroke:#1fa463,stroke-width:2px
 ```
 
 | Part | Method |
